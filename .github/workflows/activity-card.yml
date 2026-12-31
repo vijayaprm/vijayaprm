@@ -1,0 +1,35 @@
+name: Refresh activity card
+
+on:
+  schedule:
+    - cron: "17 1 * * *" # 6:47 in India
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/activity_card.py
+      - .github/workflows/activity-card.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: activity-card
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/activity_card.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit the new card
+        run: |
+          git add assets/activity.svg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh activity card"
+          git pull --rebase origin main
+          git push
