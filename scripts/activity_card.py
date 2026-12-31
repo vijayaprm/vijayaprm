@@ -55,14 +55,16 @@ def draw(total, year, weeks, today):
         f'fill="{GOLD if n == peak else VIOLET}"/>'
         for i, n in enumerate(weeks)
     )
-    label = f"{total:,} GitHub contributions in total and {year:,} in the last year"
+    # The API can count slightly fewer than the profile page, so round down.
+    total, year = (f"{n // 100 * 100:,}+" if n >= 100 else str(n) for n in (total, year))
+    label = f"{total} GitHub contributions in total and {year} in the last year"
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200" '
         f'role="img" aria-label="{label}"><title>{label}</title>'
         f'<rect width="1200" height="200" rx="18" fill="{NIGHT}"/><g font-family="{FONT}" fill="{MIST}">'
-        f'<text x="60" y="108" font-size="64" font-weight="800" letter-spacing="-1.5">{total:,}</text>'
+        f'<text x="60" y="108" font-size="58" font-weight="800" letter-spacing="-1.5">{total}</text>'
         f'<text x="62" y="146" font-size="21">contributions in total</text>'
-        f'<text x="290" y="108" font-size="64" font-weight="800" letter-spacing="-1.5" fill="{GOLD}">{year:,}</text>'
+        f'<text x="290" y="108" font-size="58" font-weight="800" letter-spacing="-1.5" fill="{GOLD}">{year}</text>'
         f'<text x="292" y="146" font-size="21">in the last year</text>'
         f'<text x="500" y="178" font-size="17">Each bar is one week</text>'
         f'<text x="1140" y="178" font-size="17" text-anchor="end">Updated {today:%d %b %Y}</text></g>{bars}</svg>\n'

@@ -2,6 +2,8 @@
 
 I'm a Lead Engineer at a healthcare technology startup, working across data pipelines, cloud infrastructure and AI features. I write mostly TypeScript and Python.
 
+<img src="assets/activity.svg" width="100%" alt="GitHub contributions in total and in the last year, with a bar for each week. Refreshed daily.">
+
 ## What I build
 
 <table>
