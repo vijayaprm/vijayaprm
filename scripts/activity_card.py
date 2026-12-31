@@ -48,9 +48,9 @@ def fetch():
 
 def draw(total, year, weeks, today):
     peak = max(weeks) or 1
-    step = 640 / len(weeks)
+    step = 600 / len(weeks)
     bars = "".join(
-        f'<rect x="{500 + i * step:.1f}" y="{150 - max(3, n / peak * 104):.1f}" '
+        f'<rect x="{540 + i * step:.1f}" y="{150 - max(3, n / peak * 104):.1f}" '
         f'width="{step - 3:.1f}" height="{max(3, n / peak * 104):.1f}" rx="2" '
         f'fill="{GOLD if n == peak else VIOLET}"/>'
         for i, n in enumerate(weeks)
@@ -62,11 +62,11 @@ def draw(total, year, weeks, today):
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200" '
         f'role="img" aria-label="{label}"><title>{label}</title>'
         f'<rect width="1200" height="200" rx="18" fill="{NIGHT}"/><g font-family="{FONT}" fill="{MIST}">'
-        f'<text x="60" y="108" font-size="58" font-weight="800" letter-spacing="-1.5">{total}</text>'
+        f'<text x="61" y="108" font-size="48" font-weight="800" letter-spacing="-1.5">{total}</text>'
         f'<text x="62" y="146" font-size="21">contributions in total</text>'
-        f'<text x="290" y="108" font-size="58" font-weight="800" letter-spacing="-1.5" fill="{GOLD}">{year}</text>'
-        f'<text x="292" y="146" font-size="21">in the last year</text>'
-        f'<text x="500" y="178" font-size="17">Each bar is one week</text>'
+        f'<text x="300" y="108" font-size="48" font-weight="800" letter-spacing="-1.5" fill="{GOLD}">{year}</text>'
+        f'<text x="302" y="146" font-size="21">in the last year</text>'
+        f'<text x="540" y="178" font-size="17">Each bar is one week</text>'
         f'<text x="1140" y="178" font-size="17" text-anchor="end">Updated {today:%d %b %Y}</text></g>{bars}</svg>\n'
     )
 
